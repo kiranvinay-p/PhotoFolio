@@ -1,0 +1,497 @@
+/* ==============================
+   Main Layout
+================================ */
+.container {
+  width: min(100% - 40px, 1180px);
+  margin: 0 auto;
+  padding: 30px 0 80px;
+  box-sizing: border-box;
+}
+
+/* ==============================
+   Hero Section
+================================ */
+.hero {
+  min-height: 230px;
+  padding: 42px 48px;
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(255, 255, 255, 0.8),
+      transparent 30%
+    ),
+    linear-gradient(120deg, #eef2ff 0%, #e0e7ff 55%, #f5f3ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid rgba(99, 102, 241, 0.1);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: 100px;
+  bottom: -190px;
+  border-radius: 50%;
+  background: rgba(129, 140, 248, 0.13);
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #6366f1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  color: #1e1b4b;
+  font-weight: 800;
+  max-width: 580px;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin: 0 0 14px;
+}
+
+.subtitle {
+  color: #63658a;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 480px;
+}
+
+.heroIcon {
+  font-size: 100px;
+  opacity: 0.8;
+  transform: rotate(-12deg);
+  margin-right: 30px;
+  z-index: 1;
+  filter: drop-shadow(0 12px 15px rgba(79, 70, 229, 0.12));
+  transition: transform 0.4s ease;
+}
+
+.hero:hover .heroIcon {
+  transform: rotate(0deg) scale(1.08);
+}
+
+/* ==============================
+   Section Header
+================================ */
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 48px 0 25px;
+  gap: 20px;
+}
+
+.sectionHeader h2 {
+  font-size: 27px;
+  font-weight: 800;
+  color: #172033;
+  letter-spacing: -0.7px;
+}
+
+.sectionHeader p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* ==============================
+   Buttons
+================================ */
+.addButton,
+.emptyState button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  white-space: nowrap;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.18);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.addButton:hover,
+.emptyState button:hover {
+  background: #4338ca;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(79, 70, 229, 0.25);
+}
+
+.addButton:active,
+.emptyState button:active {
+  transform: translateY(0);
+}
+
+.cancelButton {
+  background: #ef4444;
+}
+
+.cancelButton:hover {
+  background: #dc2626;
+}
+
+/* ==============================
+   Album Grid
+================================ */
+.albumsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+/* ==============================
+   Album Card
+================================ */
+.albumCard {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #edf0f5;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 17px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.045);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.albumCard:hover {
+  transform: translateY(-6px);
+  border-color: #c7d2fe;
+  box-shadow: 0 14px 32px rgba(79, 70, 229, 0.11);
+}
+
+/* ==============================
+   Album Cover
+================================ */
+.coverWrapper {
+  height: 175px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: #eef2ff;
+}
+
+.coverImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.albumCard:hover .coverImage {
+  transform: scale(1.07);
+}
+
+.coverOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.65),
+    rgba(15, 23, 42, 0.08)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.coverOverlay span {
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 30px;
+  backdrop-filter: blur(5px);
+}
+
+.albumCard:hover .coverOverlay {
+  opacity: 1;
+}
+
+/* ==============================
+   Album Information
+================================ */
+.albumInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 8px 7px;
+}
+
+.albumInfo h3 {
+  font-size: 15px;
+  color: #1e293b;
+  font-weight: 750;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.albumInfo p {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 5px;
+}
+
+.albumArrow {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2ff;
+  color: #4f46e5;
+  border-radius: 50%;
+  font-size: 17px;
+  transition: all 0.3s ease;
+}
+
+.albumCard:hover .albumArrow {
+  background: #4f46e5;
+  color: white;
+  transform: translateX(3px);
+}
+
+/* ==============================
+   Loading State
+================================ */
+.loader {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* ==============================
+   Empty State
+================================ */
+.emptyState {
+  padding: 65px 20px;
+  text-align: center;
+  background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+  border: 1px dashed #dbe3ee;
+  border-radius: 20px;
+}
+
+.emptyState div {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.emptyState h3 {
+  font-size: 22px;
+  color: #1e293b;
+  font-weight: 750;
+}
+
+.emptyState p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 10px 0 22px;
+}
+
+/* ==============================
+   Accessibility
+================================ */
+.albumCard:focus-visible,
+.addButton:focus-visible,
+.emptyState button:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.4);
+  outline-offset: 4px;
+}
+
+/* ==============================
+   Tablet
+================================ */
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 30px, 680px);
+    padding-top: 22px;
+  }
+
+  .hero {
+    min-height: 195px;
+    padding: 30px;
+  }
+
+  .heroIcon {
+    font-size: 75px;
+    margin-right: 5px;
+  }
+
+  .sectionHeader {
+    margin-top: 36px;
+  }
+
+  .coverWrapper {
+    height: 145px;
+  }
+
+  .albumsGrid {
+    gap: 17px;
+  }
+}
+
+/* ==============================
+   Mobile
+================================ */
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 24px);
+    padding-top: 15px;
+    padding-bottom: 45px;
+  }
+
+  .hero {
+    min-height: 180px;
+    padding: 25px 20px;
+    border-radius: 18px;
+  }
+
+  .heroIcon {
+    display: none;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+    letter-spacing: -1px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .sectionHeader {
+    margin: 32px 0 20px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sectionHeader h2 {
+    font-size: 21px;
+  }
+
+  .sectionHeader p {
+    font-size: 11px;
+  }
+
+  .addButton {
+    padding: 10px 13px;
+    font-size: 12px;
+    border-radius: 9px;
+  }
+
+  .albumsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .albumCard {
+    padding: 7px;
+    border-radius: 13px;
+  }
+
+  .coverWrapper {
+    height: 115px;
+    border-radius: 9px;
+  }
+
+  .albumInfo {
+    padding: 11px 5px 5px;
+  }
+
+  .albumInfo h3 {
+    font-size: 13px;
+  }
+
+  .albumInfo p {
+    font-size: 10px;
+  }
+
+  .albumArrow {
+    width: 27px;
+    height: 27px;
+    font-size: 13px;
+  }
+
+  .emptyState {
+    padding: 45px 15px;
+  }
+
+  .emptyState h3 {
+    font-size: 19px;
+  }
+}
+
+/* ==============================
+   Very Small Screens
+================================ */
+@media (max-width: 320px) {
+  .albumsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .coverWrapper {
+    height: 150px;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

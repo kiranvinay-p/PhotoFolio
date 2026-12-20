@@ -1,0 +1,167 @@
+/* ==============================
+   Navbar
+================================ */
+
+.navbar {
+  width: 100%;
+  height: 76px;
+  padding: 0 5%;
+
+  display: flex;
+  align-items: center;
+
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #edf0f5;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  box-shadow: 0 3px 15px rgba(15, 23, 42, 0.04);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ==============================
+   Logo
+================================ */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.logo:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.logo:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.3);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+/* ==============================
+   Logo Icon
+================================ */
+
+.logoMark {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #4f46e5;
+  flex-shrink: 0;
+}
+
+.logoMark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 5px rgba(79, 70, 229, 0.16));
+}
+
+/* ==============================
+   Brand Name
+================================ */
+
+.brandName {
+  font-size: 1.45rem;
+  font-weight: 850;
+  letter-spacing: -1px;
+  color: #1e1b4b;
+  white-space: nowrap;
+}
+
+.brandAccent {
+  color: #4f46e5;
+}
+
+/* ==============================
+   Tagline
+================================ */
+
+.brandTagline {
+  margin-left: 10px;
+  padding-left: 15px;
+
+  border-left: 1px solid #e2e8f0;
+
+  color: #94a3b8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+/* ==============================
+   Tablet
+================================ */
+
+@media (max-width: 768px) {
+  .navbar {
+    height: 68px;
+    padding: 0 22px;
+  }
+
+  .logoMark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brandName {
+    font-size: 1.3rem;
+  }
+}
+
+/* ==============================
+   Mobile
+================================ */
+
+@media (max-width: 480px) {
+  .navbar {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .logo {
+    gap: 9px;
+  }
+
+  .logoMark {
+    width: 37px;
+    height: 37px;
+  }
+
+  .brandName {
+    font-size: 1.2rem;
+  }
+
+  .brandTagline {
+    display: none;
+  }
+}
+
+/* ==============================
+   Reduced Motion
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .logo {
+    transition: none;
+  }
+}

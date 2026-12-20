@@ -1,0 +1,235 @@
+/* ==============================
+   Image Form Container
+================================ */
+.imageForm {
+  width: min(90%, 720px);
+  margin: 40px auto 30px;
+  padding: 30px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 18px;
+
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
+  animation: formAppear 0.3s ease;
+}
+
+/* ==============================
+   Form Heading
+================================ */
+.imageForm span {
+  font-size: 1.5rem;
+  font-weight: 750;
+  color: #172033;
+  letter-spacing: -0.5px;
+  line-height: 1.4;
+}
+
+/* ==============================
+   Form Layout
+================================ */
+.imageForm form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+/* ==============================
+   Input Fields
+================================ */
+.imageForm form input {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 14px 18px;
+
+  outline: none;
+  border: 1.5px solid #dce3ec;
+  border-radius: 11px;
+
+  background: #f8fafc;
+  color: #172033;
+
+  font-size: 1rem;
+  font-weight: 400;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.imageForm form input::placeholder {
+  color: #94a3b8;
+}
+
+.imageForm form input:hover {
+  border-color: #aab8ca;
+}
+
+.imageForm form input:focus {
+  background: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.11);
+}
+
+/* ==============================
+   Action Buttons
+================================ */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.actions button {
+  width: fit-content;
+  min-width: 90px;
+  padding: 11px 20px;
+
+  border: none;
+  outline: none;
+  border-radius: 10px;
+
+  background: #4f46e5;
+  color: #ffffff;
+
+  font-size: 0.95rem;
+  font-weight: 650;
+  white-space: nowrap;
+
+  box-shadow: 0 3px 9px rgba(79, 70, 229, 0.18);
+
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+/* Primary button hover */
+.actions button:hover {
+  background: #4338ca;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 13px rgba(79, 70, 229, 0.23);
+}
+
+/* Cancel button */
+.actions button:nth-of-type(1) {
+  background: #ef4444;
+  box-shadow: 0 3px 9px rgba(239, 68, 68, 0.15);
+}
+
+.actions button:nth-of-type(1):hover {
+  background: #dc2626;
+}
+
+/* Clear button */
+.actions button:nth-of-type(2) {
+  background: #64748b;
+  box-shadow: 0 3px 9px rgba(100, 116, 139, 0.15);
+}
+
+.actions button:nth-of-type(2):hover {
+  background: #475569;
+}
+
+/* Disabled state */
+.actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Keyboard accessibility */
+.actions button:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.3);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   Animation
+================================ */
+@keyframes formAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   Tablet
+================================ */
+@media (max-width: 768px) {
+  .imageForm {
+    width: 92%;
+    padding: 25px;
+    gap: 20px;
+  }
+
+  .imageForm span {
+    font-size: 1.35rem;
+  }
+}
+
+/* ==============================
+   Mobile
+================================ */
+@media (max-width: 480px) {
+  .imageForm {
+    width: 94%;
+    margin: 25px auto;
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .imageForm span {
+    font-size: 1.2rem;
+  }
+
+  .imageForm form {
+    gap: 14px;
+  }
+
+  .imageForm form input {
+    padding: 13px 14px;
+    font-size: 0.95rem;
+  }
+
+  .actions {
+    justify-content: flex-end;
+    gap: 9px;
+  }
+
+  .actions button {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .imageForm {
+    animation: none;
+  }
+
+  .actions button {
+    transition: none;
+  }
+}

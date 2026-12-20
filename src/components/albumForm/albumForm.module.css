@@ -1,0 +1,139 @@
+.albumForm {
+  width: min(90%, 720px);
+  margin: 40px auto 30px;
+  padding: 28px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-sizing: border-box;
+}
+
+/* Form heading */
+.albumForm span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #172033;
+  letter-spacing: -0.5px;
+}
+
+/* Form layout */
+.albumForm form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Input field */
+.albumForm form input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 18px;
+
+  font-size: 1rem;
+  font-weight: 400;
+  color: #172033;
+
+  background: #f8fafc;
+  border: 1.5px solid #dce3ec;
+  border-radius: 10px;
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.albumForm form input::placeholder {
+  color: #94a3b8;
+}
+
+.albumForm form input:hover {
+  border-color: #aab8ca;
+}
+
+.albumForm form input:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+/* Buttons */
+.albumForm form button {
+  width: auto;
+  min-width: unset;
+  padding: 12px 20px;
+  white-space: nowrap;
+
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+
+  background: #2563eb;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.albumForm form button:hover {
+  background: #1d4ed8;
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.25);
+  transform: translateY(-1px);
+}
+
+.albumForm form button:active {
+  transform: translateY(0);
+}
+
+/* Cancel button */
+.albumForm form button:nth-of-type(1) {
+  background: #ef4444;
+  box-shadow: 0 3px 8px rgba(239, 68, 68, 0.16);
+}
+
+.albumForm form button:nth-of-type(1):hover {
+  background: #dc2626;
+}
+
+/* Keyboard accessibility */
+.albumForm form button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.3);
+  outline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .albumForm {
+    width: 92%;
+    margin: 25px auto;
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .albumForm span {
+    font-size: 1.25rem;
+  }
+
+  .albumForm form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .albumForm form input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .albumForm form button {
+    width: fit-content;
+    min-width: 100px;
+    align-self: flex-end;
+  }
+}
